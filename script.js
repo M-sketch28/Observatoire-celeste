@@ -22,7 +22,7 @@ for (let i = 0; i < 25; i++) {
     espaceNuages.appendChild(nuage);
 }
 
-const connaissances = [
+/*const connaissances = [
     {
         titre: "Le fonctionnement des écosystèmes",
         domaine: "Nature",
@@ -44,6 +44,7 @@ const connaissances = [
         description: "Les rêves sont des expériences vécues pendant le sommeil, qui mobilisent notamment notre mémoire et nos émotions."
     }
 ];
+*/
 
 // Nombre total d'étoiles sur la carte
 const nombreEtoiles = 800;

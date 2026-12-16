@@ -2,11 +2,14 @@
 <?php
 
 session_start();
-
 require_once "connexion.php";
 
-// Protection administrateur
-if (!isset($_SESSION["utilisateur_id"]) || $_SESSION["role"] !== "admin") {
+// Protection de l'espace administrateur
+if (
+    !isset($_SESSION["utilisateur_id"]) ||
+    !isset($_SESSION["role"]) ||
+    $_SESSION["role"] !== "admin"
+) {
     header("Location: connexion_utilisateur.php");
     exit();
 }
@@ -28,44 +31,81 @@ $requete = mysqli_query(
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
-    <title>Gérer les connaissances</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Gérer les connaissances - Observatoire Céleste</title>
 </head>
-<body>
 
-    <h1>Gestion des connaissances</h1>
+<body class="page-auth">
 
-    <?php while ($connaissance = mysqli_fetch_assoc($requete)): ?>
+    <div class="carte-auth carte-gestion">
 
-        <h2><?= htmlspecialchars($connaissance["titre"]) ?></h2>
+        <h1>Gestion des connaissances</h1>
 
-        <p>
-            Domaine :
-            <?= htmlspecialchars($connaissance["domaine"]) ?>
+        <p class="auth-description">
+            Retrouve ici les connaissances présentes dans ton Observatoire.
         </p>
 
-        <p>
-            <?= htmlspecialchars($connaissance["description"]) ?>
-        </p>
-        <a href="modifier_connaissance.php?id=<?= $connaissance["id"] ?>">
-            Modifier
-        </a>
-        <hr>
+        <?php if ($requete && mysqli_num_rows($requete) > 0): ?>
 
+            <div class="liste-connaissances">
 
-        <a href="supprimer_connaissance.php?id=<?= $connaissance["id"] ?>"
-            onclick="return confirm('Voulez-vous vraiment supprimer cette connaissance ?')">
-            Supprimer
-        </a>
+                <?php while ($connaissance = mysqli_fetch_assoc($requete)): ?>
 
-        <br><br>
+                    <div class="connaissance-admin">
 
-        <hr>
+                        <h2>
+                            <?= htmlspecialchars($connaissance["titre"]) ?>
+                        </h2>
 
-    <?php endwhile; ?>
+                        <p class="domaine-admin">
+                            Domaine :
+                            <?= htmlspecialchars($connaissance["domaine"]) ?>
+                        </p>
 
-    <a href="admin.php">Retour à l'administration</a>
+                        <p class="description-admin">
+                            <?= nl2br(htmlspecialchars($connaissance["description"])) ?>
+                        </p>
+
+                        <div class="actions-connaissance">
+
+                            <a href="modifier_connaissance.php?id=<?= (int) $connaissance["id"] ?>">
+                                Modifier
+                            </a>
+
+                            <a
+                                href="supprimer_connaissance.php?id=<?= (int) $connaissance["id"] ?>"
+                                onclick="return confirm('Voulez-vous vraiment supprimer cette connaissance ?');"
+                            >
+                                Supprimer
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                <?php endwhile; ?>
+
+            </div>
+
+        <?php else: ?>
+
+            <p class="message-auth">
+                Aucune connaissance n'est enregistrée pour le moment.
+            </p>
+
+        <?php endif; ?>
+
+        <div class="auth-liens">
+            <a href="ajouter_connaissance.php">Ajouter une connaissance</a>
+            <br>
+            <a href="admin.php">Retour à l'administration</a>
+        </div>
+
+    </div>
 
 </body>
 </html>

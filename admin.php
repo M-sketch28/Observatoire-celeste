@@ -24,27 +24,56 @@ if ($_SESSION["role"] !== "admin") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+
     <title>Administration - Observatoire Céleste</title>
 </head>
-<body>
 
-    <h1>Administration de l'Observatoire</h1>
+<body class="page-auth">
 
-    <p>Bienvenue dans ton espace administrateur !</p>
+    <div class="carte-auth">
 
-        <h2>Gestion des connaissances</h2>
+        <h1>Administration</h1>
 
-        <a href="ajout_connaissance.php">
-            Ajouter une connaissance
-        </a>
+        <p class="auth-description">
+            Bienvenue dans ton espace administrateur,
+            <?= htmlspecialchars($_SESSION["pseudo"]) ?>.
+            Gère les connaissances de l'Observatoire.
+        </p>
 
-        <br><br>
+        <div class="bloc-admin">
 
-    <a href="index.php">Retour à l'observatoire</a>
+            <h2>Gestion des connaissances</h2>
 
-    <br><br>
+            <p>
+                Enrichis l'Observatoire en ajoutant de nouvelles
+                connaissances ou en modifiant celles qui existent.
+            </p>
 
-    <a href="deconnexion.php">Déconnexion</a>
+            <a href="ajouter_connaissance.php"
+               class="bouton-lien-admin">
+                Ajouter une connaissance
+            </a>
+
+            <a href="gerer_connaissances.php"
+               class="bouton-lien-admin">
+                Gérer les connaissances
+            </a>
+
+        </div>
+
+        <div class="auth-liens">
+
+            <a href="index.php">Retour à l'observatoire</a>
+
+            <p>
+                <a href="deconnexion.php">Déconnexion</a>
+            </p>
+
+        </div>
+
+    </div>
 
 </body>
 </html>

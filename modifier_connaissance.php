@@ -2,7 +2,6 @@
 <?php
 
 session_start();
-
 require_once "connexion.php";
 
 // Vérifier les droits d'administration
@@ -11,7 +10,7 @@ if (!isset($_SESSION["utilisateur_id"]) || $_SESSION["role"] !== "admin") {
     exit();
 }
 
-// Récupérer l'identifiant de la connaissance
+// Récupérer l'identifiant
 $id = (int) ($_GET["id"] ?? 0);
 
 if ($id <= 0) {
@@ -28,9 +27,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $domaine_id = (int) ($_POST["domaine_id"] ?? 0);
 
     if ($titre === "" || $description === "" || $domaine_id <= 0) {
-
         $message = "Tous les champs sont obligatoires.";
-
     } else {
 
         $requete = mysqli_prepare(
@@ -50,6 +47,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         );
 
         if (mysqli_stmt_execute($requete)) {
+            mysqli_stmt_close($requete);
             header("Location: gerer_connaissances.php");
             exit();
         } else {
@@ -88,66 +86,86 @@ $domaines = mysqli_query(
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     <title>Modifier une connaissance</title>
 </head>
-<body>
 
-    <h1>Modifier une connaissance</h1>
+<body class="page-auth">
 
-    <?php if ($message !== ""): ?>
-        <p><?= htmlspecialchars($message) ?></p>
-    <?php endif; ?>
+    <div class="carte-auth">
 
-    <form method="POST">
+        <h1>Modifier une connaissance</h1>
 
-        <label for="titre">Titre :</label>
-        <input
-            type="text"
-            id="titre"
-            name="titre"
-            value="<?= htmlspecialchars($connaissance["titre"]) ?>"
-            required
-        >
+        <p class="auth-description">
+            Fais évoluer les connaissances de ton Observatoire.
+        </p>
 
-        <br><br>
+        <?php if ($message !== ""): ?>
+            <p class="message-auth">
+                <?= htmlspecialchars($message) ?>
+            </p>
+        <?php endif; ?>
 
-        <label for="description">Description :</label>
-        <textarea
-            id="description"
-            name="description"
-            required
-        ><?= htmlspecialchars($connaissance["description"]) ?></textarea>
+        <form method="POST">
 
-        <br><br>
+            <div class="champ-auth">
+                <label for="titre">Titre de la connaissance</label>
 
-        <label for="domaine_id">Domaine :</label>
-
-        <select id="domaine_id" name="domaine_id" required>
-
-            <?php while ($domaine = mysqli_fetch_assoc($domaines)): ?>
-
-                <option
-                    value="<?= $domaine["id"] ?>"
-                    <?= $domaine["id"] == $connaissance["domaine_id"] ? "selected" : "" ?>
+                <input
+                    type="text"
+                    id="titre"
+                    name="titre"
+                    value="<?= htmlspecialchars($connaissance["titre"]) ?>"
+                    required
                 >
-                    <?= htmlspecialchars($domaine["nom"]) ?>
-                </option>
+            </div>
 
-            <?php endwhile; ?>
+            <div class="champ-auth">
+                <label for="description">Description</label>
 
-        </select>
+                <textarea
+                    id="description"
+                    name="description"
+                    required
+                ><?= htmlspecialchars($connaissance["description"]) ?></textarea>
+            </div>
 
-        <br><br>
+            <div class="champ-auth">
+                <label for="domaine_id">Domaine</label>
 
-        <button type="submit">Enregistrer les modifications</button>
+                <select id="domaine_id" name="domaine_id" required>
 
-    </form>
+                    <?php while ($domaine = mysqli_fetch_assoc($domaines)): ?>
 
-    <br>
+                        <option
+                            value="<?= $domaine["id"] ?>"
+                            <?= $domaine["id"] == $connaissance["domaine_id"] ? "selected" : "" ?>
+                        >
+                            <?= htmlspecialchars($domaine["nom"]) ?>
+                        </option>
 
-    <a href="gerer_connaissances.php">Retour aux connaissances</a>
+                    <?php endwhile; ?>
+
+                </select>
+            </div>
+
+            <button type="submit" class="bouton-auth">
+                Enregistrer les modifications
+            </button>
+
+        </form>
+
+        <div class="auth-liens">
+            <a href="gerer_connaissances.php">
+                Retour aux connaissances
+            </a>
+        </div>
+
+    </div>
 
 </body>
 </html>

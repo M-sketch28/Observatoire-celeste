@@ -1,15 +1,14 @@
 
-
 <?php
 
 require_once "connexion.php";
 
 $message = "";
+$inscription_reussie = false;
 
 // Vérifier si le formulaire a été envoyé
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    // Récupérer les informations
     $pseudo = trim($_POST["pseudo"] ?? "");
     $email = trim($_POST["email"] ?? "");
     $mot_de_passe = $_POST["mot_de_passe"] ?? "";
@@ -70,6 +69,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             if (mysqli_stmt_execute($insertion)) {
 
                 $message = "Ton compte a été créé avec succès !";
+                $inscription_reussie = true;
 
             } else {
 
@@ -85,42 +85,95 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 ?>
 
- 
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+
     <title>Inscription - Observatoire Céleste</title>
 </head>
-<body>
 
-    <h1>Créer un compte</h1>
+<body class="page-auth">
 
-    <?php if ($message !== ""): ?>
-        <p><?= htmlspecialchars($message) ?></p>
-    <?php endif; ?>
+    <div class="carte-auth">
 
-    <form method="POST" action="inscription.php">
+        <h1>Rejoins l'observatoire</h1>
 
-        <label for="pseudo">Pseudo :</label>
-        <input type="text" id="pseudo" name="pseudo" required>
+        <p class="auth-description">
+            Crée ton compte et commence ton voyage parmi les étoiles.
+        </p>
 
-        <br><br>
+        <?php if ($message !== ""): ?>
+            <p class="message-auth">
+                <?= htmlspecialchars($message) ?>
+            </p>
+        <?php endif; ?>
 
-        <label for="email">Adresse e-mail :</label>
-        <input type="email" id="email" name="email" required>
+        <?php if (!$inscription_reussie): ?>
 
-        <br><br>
+            <form method="POST" action="inscription.php">
 
-        <label for="mot_de_passe">Mot de passe :</label>
-        <input type="password" id="mot_de_passe" name="mot_de_passe" required>
+                <div class="champ-auth">
+                    <label for="pseudo">Pseudo</label>
+                    <input
+                        type="text"
+                        id="pseudo"
+                        name="pseudo"
+                        placeholder="Choisis ton pseudo"
+                        required
+                    >
+                </div>
 
-        <br><br>
+                <div class="champ-auth">
+                    <label for="email">Adresse e-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Ton adresse e-mail"
+                        required
+                    >
+                </div>
 
-        <button type="submit">S'inscrire</button>
+                <div class="champ-auth">
+                    <label for="mot_de_passe">Mot de passe</label>
+                    <input
+                        type="password"
+                        id="mot_de_passe"
+                        name="mot_de_passe"
+                        placeholder="8 caractères minimum"
+                        minlength="8"
+                        required
+                    >
+                </div>
 
-    </form>
+                <button type="submit" class="bouton-auth">
+                    Créer mon compte
+                </button>
+
+            </form>
+
+        <?php else: ?>
+
+            <div class="auth-liens">
+                <a href="connexion_utilisateur.php">
+                    Se connecter
+                </a>
+            </div>
+
+        <?php endif; ?>
+
+        <div class="auth-liens">
+            <p>Tu as déjà un compte ?</p>
+            <a href="connexion_utilisateur.php">
+                Retour à la connexion
+            </a>
+        </div>
+
+    </div>
 
 </body>
 </html>

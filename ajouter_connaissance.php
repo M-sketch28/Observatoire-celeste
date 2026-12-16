@@ -62,53 +62,81 @@ $resultat = mysqli_query(
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+
     <title>Ajouter une connaissance</title>
 </head>
-<body>
 
-    <h1>Ajouter une connaissance</h1>
+<body class="page-auth">
 
-    <?php if ($message !== ""): ?>
-        <p><?= htmlspecialchars($message) ?></p>
-    <?php endif; ?>
+    <div class="carte-auth">
 
-    <form method="POST" action="ajouter_connaissance.php">
+        <h1>Nouvelle connaissance</h1>
 
-        <label for="titre">Titre :</label>
-        <input type="text" id="titre" name="titre" required>
+        <p class="auth-description">
+            Ajoute une nouvelle étoile à l'Observatoire.
+        </p>
 
-        <br><br>
+        <?php if ($message !== ""): ?>
+            <p class="message-auth">
+                <?= htmlspecialchars($message) ?>
+            </p>
+        <?php endif; ?>
 
-        <label for="description">Description :</label>
-        <textarea id="description" name="description" required></textarea>
+        <form method="POST" action="ajouter_connaissance.php">
 
-        <br><br>
+            <div class="champ-auth">
+                <label for="titre">Titre de la connaissance</label>
+                <input
+                    type="text"
+                    id="titre"
+                    name="titre"
+                    placeholder="Exemple : La naissance des étoiles"
+                    required
+                >
+            </div>
 
-        <label for="domaine_id">Domaine :</label>
+            <div class="champ-auth">
+                <label for="description">Description</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Décris cette connaissance..."
+                    required
+                ></textarea>
+            </div>
 
-        <select id="domaine_id" name="domaine_id" required>
+            <div class="champ-auth">
+                <label for="domaine_id">Domaine</label>
 
-            <option value="">Choisir un domaine</option>
+                <select id="domaine_id" name="domaine_id" required>
 
-            <?php while ($domaine = mysqli_fetch_assoc($resultat)): ?>
+                    <option value="">Choisir un domaine</option>
 
-                <option value="<?= $domaine["id"] ?>">
-                    <?= htmlspecialchars($domaine["nom"]) ?>
-                </option>
+                    <?php while ($domaine = mysqli_fetch_assoc($resultat)): ?>
 
-            <?php endwhile; ?>
+                        <option value="<?= $domaine["id"] ?>">
+                            <?= htmlspecialchars($domaine["nom"]) ?>
+                        </option>
 
-        </select>
+                    <?php endwhile; ?>
 
-        <br><br>
+                </select>
+            </div>
 
-        <button type="submit">Ajouter la connaissance</button>
+            <button type="submit" class="bouton-auth">
+                Ajouter la connaissance
+            </button>
 
-    </form>
+        </form>
 
-    <br>
+        <div class="auth-liens">
+            <a href="admin.php">Retour à l'administration</a>
+        </div>
 
-    <a href="admin.php">Retour à l'administration</a>
+    </div>
 
 </body>
 </html>

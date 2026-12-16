@@ -2,11 +2,14 @@
 <?php
 
 session_start();
-
 require_once "connexion.php";
 
-// Protection administrateur
-if (!isset($_SESSION["utilisateur_id"]) || $_SESSION["role"] !== "admin") {
+// Protection de l'espace administrateur
+if (
+    !isset($_SESSION["utilisateur_id"]) ||
+    !isset($_SESSION["role"]) ||
+    $_SESSION["role"] !== "admin"
+) {
     header("Location: connexion_utilisateur.php");
     exit();
 }
@@ -25,35 +28,65 @@ $requete = mysqli_query(
 );
 
 ?>
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Gérer les connaissances</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Gérer les connaissances - Observatoire Céleste</title>
 </head>
-<body>
 
-    <h1>Gestion des connaissances</h1>
+<body class="page-auth">
 
-    <?php while ($connaissance = mysqli_fetch_assoc($requete)): ?>
+    <div class="carte-gestion">
 
-        <h2><?= htmlspecialchars($connaissance["titre"]) ?></h2>
+        <h1>Gestion des connaissances</h1>
 
-        <p>
-            Domaine :
-            <?= htmlspecialchars($connaissance["domaine"]) ?>
+        <p class="auth-description">
+            Retrouve ici les connaissances présentes dans ton Observatoire.
         </p>
 
-        <p>
-            <?= htmlspecialchars($connaissance["description"]) ?>
-        </p>
+        <?php if ($requete && mysqli_num_rows($requete) > 0): ?>
 
-        <hr>
+            <div class="liste-connaissances">
 
-    <?php endwhile; ?>
+                <?php while ($connaissance = mysqli_fetch_assoc($requete)): ?>
 
-    <a href="admin.php">Retour à l'administration</a>
+                    <div class="connaissance-admin">
+
+                        <h2>
+                            <?= htmlspecialchars($connaissance["titre"]) ?>
+                        </h2>
+
+                        <p class="domaine-admin">
+                            Domaine :
+                            <?= htmlspecialchars($connaissance["domaine"]) ?>
+                        </p>
+
+                        <p class="description-admin">
+                            <?= nl2br(htmlspecialchars($connaissance["description"])) ?>
+                        </p>
+
+                    </div>
+
+                <?php endwhile; ?>
+
+            </div>
+
+        <?php else: ?>
+
+            <p class="message-auth">
+                Aucune connaissance n'est enregistrée pour le moment.
+            </p>
+
+        <?php endif; ?>
+
+        <div class="auth-liens">
+            <a href="admin.php">Retour à l'administration</a>
+        </div>
+
+    </div>
 
 </body>
 </html>

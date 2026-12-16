@@ -257,3 +257,283 @@ body {
     background: rgba(255, 215, 106, 0.2);
     transform: scale(1.1);
 }
+
+
+
+/* =================================
+   PAGES DE CONNEXION ET INSCRIPTION
+================================= */
+
+body.page-auth {
+    min-height: 100vh;
+    height: auto;
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+/* Carte du formulaire */
+.carte-auth {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px 35px;
+    background: rgba(15, 20, 45, 0.88);
+    border: 1px solid rgba(255, 215, 106, 0.45);
+    border-radius: 20px;
+    box-shadow: 0 0 35px rgba(130, 85, 200, 0.2);
+    backdrop-filter: blur(12px);
+}
+
+/* Titre */
+.carte-auth h1 {
+    color: #FFD76A;
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 12px;
+    font-weight: normal;
+}
+
+/* Petit texte sous le titre */
+.auth-description {
+    text-align: center;
+    color: #c2c5d8;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+/* Organisation des champs */
+.champ-auth {
+    margin-bottom: 20px;
+}
+
+.champ-auth label {
+    display: block;
+    margin-bottom: 9px;
+    color: #e5e3ef;
+}
+
+/* Champs de saisie */
+.champ-auth input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid rgba(255, 215, 106, 0.25);
+    border-radius: 9px;
+    background: rgba(5, 9, 28, 0.8);
+    color: white;
+    font-size: 15px;
+    outline: none;
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+.champ-auth input:focus {
+    border-color: #FFD76A;
+    box-shadow: 0 0 10px rgba(255, 215, 106, 0.2);
+}
+
+/* Bouton principal */
+.bouton-auth {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #FFD76A, #dcae45);
+    color: #171326;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.bouton-auth:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(255, 215, 106, 0.25);
+}
+
+/* Liens */
+.auth-liens {
+    text-align: center;
+    margin-top: 25px;
+    color: #c2c5d8;
+    line-height: 1.8;
+}
+
+.auth-liens a {
+    color: #FFD76A;
+    text-decoration: none;
+}
+
+.auth-liens a:hover {
+    text-decoration: underline;
+}
+
+/* Messages d'erreur ou de confirmation */
+.message-auth {
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    background: rgba(255, 215, 106, 0.1);
+    border: 1px solid rgba(255, 215, 106, 0.3);
+    color: #FFD76A;
+    text-align: center;
+}
+
+
+
+/* Tableau de bord administrateur */
+
+.bloc-admin {
+    margin-top: 25px;
+    padding: 22px;
+    border: 1px solid rgba(255, 215, 106, 0.25);
+    border-radius: 12px;
+    background: rgba(5, 9, 28, 0.55);
+}
+
+.bloc-admin h2 {
+    color: #FFD76A;
+    font-size: 21px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.bloc-admin p {
+    color: #c2c5d8;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.bouton-lien-admin {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    padding: 12px;
+    margin-top: 12px;
+    border: 1px solid rgba(255, 215, 106, 0.4);
+    border-radius: 8px;
+    color: #FFD76A;
+    background: rgba(255, 215, 106, 0.06);
+    transition: 0.3s;
+}
+
+.bouton-lien-admin:hover {
+    background: rgba(255, 215, 106, 0.15);
+    transform: translateY(-2px);
+}
+
+
+
+/* Textarea et listes déroulantes */
+
+.champ-auth textarea,
+.champ-auth select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid rgba(255, 215, 106, 0.25);
+    border-radius: 9px;
+    background: rgba(5, 9, 28, 0.8);
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    outline: none;
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+.champ-auth textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.champ-auth textarea:focus,
+.champ-auth select:focus {
+    border-color: #FFD76A;
+    box-shadow: 0 0 10px rgba(255, 215, 106, 0.2);
+}
+
+.champ-auth select option {
+    background: #10152F;
+    color: white;
+}
+
+
+
+/* Gestion des connaissances */
+
+.carte-gestion {
+    width: 100%;
+    max-width: 850px;
+    padding: 40px;
+    background: rgba(15, 20, 45, 0.88);
+    border: 1px solid rgba(255, 215, 106, 0.45);
+    border-radius: 20px;
+    box-shadow: 0 0 35px rgba(130, 85, 200, 0.2);
+    backdrop-filter: blur(12px);
+}
+
+.carte-gestion h1 {
+    color: #FFD76A;
+    text-align: center;
+    font-size: 30px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.liste-connaissances {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.connaissance-admin {
+    padding: 22px;
+    background: rgba(5, 9, 28, 0.65);
+    border: 1px solid rgba(255, 215, 106, 0.2);
+    border-radius: 12px;
+}
+
+.connaissance-admin h2 {
+    color: #FFD76A;
+    font-size: 21px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.domaine-admin {
+    color: #b9a2ed;
+    margin-bottom: 12px;
+}
+
+.description-admin {
+    color: #d0d2df;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .carte-gestion {
+        padding: 25px 18px;
+    }
+}
+
+
+.actions-connaissance {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.actions-connaissance a {
+    display: inline-block;
+    padding: 9px 16px;
+    color: #FFD76A;
+    text-decoration: none;
+    border: 1px solid rgba(255, 215, 106, 0.4);
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.actions-connaissance a:hover {
+    background: rgba(255, 215, 106, 0.15);
+    transform: translateY(-2px);
+}

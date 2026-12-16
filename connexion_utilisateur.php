@@ -1,6 +1,6 @@
 
 <?php
-// Permet à PHP de se souvenir que l'utilisateur est connecté lorqu'il navigue entre les pages 
+
 session_start();
 
 require_once "connexion.php";
@@ -47,39 +47,69 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 ?>
 
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+
     <title>Connexion - Observatoire Céleste</title>
 </head>
-<body>
 
-    <h1>Se connecter</h1>
+<body class="page-auth">
 
-    <?php if ($message !== ""): ?>
-        <p><?= htmlspecialchars($message) ?></p>
-    <?php endif; ?>
+    <div class="carte-auth">
 
-    <form method="POST" action="connexion_utilisateur.php">
+        <h1>Bienvenue</h1>
 
-        <label for="email">Adresse e-mail :</label>
-        <input type="email" id="email" name="email" required>
+        <p class="auth-description">
+            Retrouve ton chemin parmi les étoiles.
+        </p>
 
-        <br><br>
+        <?php if ($message !== ""): ?>
+            <p class="message-auth">
+                <?= htmlspecialchars($message) ?>
+            </p>
+        <?php endif; ?>
 
-        <label for="mot_de_passe">Mot de passe :</label>
-        <input type="password" id="mot_de_passe"
-               name="mot_de_passe" required>
+        <form method="POST" action="connexion_utilisateur.php">
 
-        <br><br>
+            <div class="champ-auth">
+                <label for="email">Adresse e-mail</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Ton adresse e-mail"
+                    required
+                >
+            </div>
 
-        <button type="submit">Se connecter</button>
+            <div class="champ-auth">
+                <label for="mot_de_passe">Mot de passe</label>
+                <input
+                    type="password"
+                    id="mot_de_passe"
+                    name="mot_de_passe"
+                    placeholder="Ton mot de passe"
+                    required
+                >
+            </div>
 
-    </form>
+            <button type="submit" class="bouton-auth">
+                Se connecter
+            </button>
+
+        </form>
+
+        <div class="auth-liens">
+            <p>Tu n'as pas encore de compte ?</p>
+            <a href="inscription.php">Créer un compte</a>
+        </div>
+
+    </div>
 
 </body>
 </html>
-
