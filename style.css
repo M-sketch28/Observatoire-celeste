@@ -1,0 +1,259 @@
+/* Réinitialisation de la page */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Corps de la page */
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 85% 15%, rgba(93, 48, 145, 0.35) 0%, transparent 45%),
+        radial-gradient(ellipse at 75% 85%, rgba(35, 83, 145, 0.30) 0%, transparent 50%),
+        radial-gradient(ellipse at 45% 95%, rgba(116, 49, 126, 0.25) 0%, transparent 45%),
+        radial-gradient(ellipse at 60% 90%, rgba(30, 75, 120, 0.25) 0%, transparent 40%),
+        radial-gradient(ellipse at 25% 75%, rgba(200, 85, 155, 0.22) 0%, transparent 35%),
+        #080b1c;
+
+    font-family: Georgia, serif;
+    color: #ffffff;
+}
+
+/* Zone principale de l'observatoire */
+.observatoire {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+
+/* Carte céleste */
+#carte-celeste {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: auto;
+}
+
+/* Étoiles */
+.etoile {
+    position: absolute;
+    border-radius: 50%;
+    background: #FFD76A;
+    box-shadow:
+        0 0 6px #FFD76A,
+        0 0 14px rgba(255, 215, 106, 0.6);
+}
+
+
+/* Apparence générale des étoiles */
+.etoile {
+    position: absolute;
+    border-radius: 50%;
+    background: #FFD76A;
+    animation: scintillement var(--duree) infinite ease-in-out alternate;
+}
+
+/* Petites étoiles */
+.petite {
+    width: 2px;
+    height: 2px;
+    box-shadow: 0 0 5px #FFD76A;
+}
+
+/* Étoiles moyennes */
+.moyenne {
+    width: 4px;
+    height: 4px;
+    box-shadow: 0 0 10px #FFD76A;
+}
+
+/* Étoiles remarquables */
+.remarquable {
+    width: 9px;
+    height: 9px;
+    box-shadow:
+        0 0 10px #FFD76A,
+        0 0 20px #FFD76A,
+        0 0 35px rgba(255, 215, 106, 0.6);
+}
+
+/* Scintillement */
+@keyframes scintillement {
+    from {
+        opacity: 0.45;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* Fiche de connaissance */
+.fiche-cachee {
+    display: none;
+}
+
+#fiche-connaissance {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 320px;
+    max-width: calc(100vw - 20px);
+    padding: 25px;
+    background: rgba(15, 20, 45, 0.95);
+    border: 1px solid #FFD76A;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(255, 215, 106, 0.25);
+    color: white;
+    z-index: 10;
+}
+
+#fiche-connaissance h2 {
+    color: #FFD76A;
+    margin-bottom: 15px;
+}
+
+#fiche-connaissance p {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+#fermer-fiche {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* Couche de nébuleuse */
+
+/* Nébuleuses cosmiques */
+
+#nuages-nebuleuse {
+    position: absolute;
+    inset: -10%;
+    z-index: 0;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.nuage {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(28px);
+    mix-blend-mode: screen;
+    opacity: 0.85;
+
+    background:
+        radial-gradient(ellipse at 30% 45%,
+            rgba(255, 130, 205, 0.85), transparent 35%),
+        radial-gradient(ellipse at 65% 35%,
+            rgba(175, 85, 220, 0.8), transparent 40%),
+        radial-gradient(ellipse at 55% 75%,
+            rgba(85, 105, 195, 0.7), transparent 45%),
+        conic-gradient(
+            from 30deg,
+            rgba(230, 100, 190, 0.35),
+            transparent,
+            rgba(135, 75, 195, 0.45),
+            transparent,
+            rgba(230, 100, 190, 0.35)
+        );
+
+    animation: tourbillon var(--duree) ease-in-out infinite alternate;
+}
+
+@keyframes tourbillon {
+    0% {
+        transform: rotate(var(--angle)) scale(0.9);
+    }
+
+    100% {
+        transform: rotate(calc(var(--angle) + 35deg)) scale(1.15);
+    }
+}
+
+
+
+/* Les étoiles restent au-dessus des nuages */
+#carte-celeste {
+    z-index: 1;
+}
+
+/* Fenêtre visible de l'observatoire */
+#vue-celeste {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+}
+
+/* Monde céleste agrandi */
+#monde-celeste {
+    position: absolute;
+    width: 300vw;
+    height: 300vh;
+    left: -100vw;
+    top: -100vh;
+}
+
+/* Carte des étoiles */
+#monde-celeste #carte-celeste {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#monde-celeste {
+    cursor: grab;
+}
+
+#monde-celeste:active {
+    cursor: grabbing;
+}
+
+/* Contrôles du zoom */
+
+#controles-zoom {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#controles-zoom button {
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid rgba(255, 215, 106, 0.5);
+    border-radius: 50%;
+
+    background: rgba(10, 15, 35, 0.8);
+    color: #FFD76A;
+
+    font-size: 26px;
+    cursor: pointer;
+
+    transition: background 0.3s, transform 0.3s;
+}
+
+#controles-zoom button:hover {
+    background: rgba(255, 215, 106, 0.2);
+    transform: scale(1.1);
+}
