@@ -63,6 +63,9 @@ if ($_SESSION["role"] !== "admin") {
 
         </div>
 
+        <a href="domaines.php" class="bouton-lien-admin">Gérer les domaines</a>
+        <a href="mots_cles.php" class="bouton-lien-admin">Gérer les mots-clés</a>
+
         <div class="auth-liens">
 
             <a href="index.php">Retour à l'observatoire</a>

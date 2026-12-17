@@ -3,6 +3,7 @@
 
 session_start();
 require_once "connexion.php";
+require_once "mots_cles_fonctions.php";
 
 // Vérifier les droits d'administration
 if (!isset($_SESSION["utilisateur_id"]) || $_SESSION["role"] !== "admin") {
@@ -47,6 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         );
 
         if (mysqli_stmt_execute($requete)) {
+            enregistrer_mots_cles($connexion, $id, $_POST["mots_cles"] ?? []);
             mysqli_stmt_close($requete);
             header("Location: gerer_connaissances.php");
             exit();
@@ -152,6 +154,8 @@ $domaines = mysqli_query(
 
                 </select>
             </div>
+
+            <?php cases_mots_cles($connexion, $id); ?>
 
             <button type="submit" class="bouton-auth">
                 Enregistrer les modifications

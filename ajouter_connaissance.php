@@ -4,6 +4,7 @@
 session_start();
 
 require_once "connexion.php";
+require_once "mots_cles_fonctions.php";
 
 // Vérifier les droits d'administration
 if (!isset($_SESSION["utilisateur_id"]) || $_SESSION["role"] !== "admin") {
@@ -41,6 +42,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         );
 
         if (mysqli_stmt_execute($requete)) {
+            enregistrer_mots_cles($connexion, mysqli_insert_id($connexion), $_POST["mots_cles"] ?? []);
             $message = "La connaissance a été ajoutée avec succès !";
         } else {
             $message = "Une erreur est survenue.";
@@ -125,6 +127,8 @@ $resultat = mysqli_query(
 
                 </select>
             </div>
+
+            <?php cases_mots_cles($connexion, 0); ?>
 
             <button type="submit" class="bouton-auth">
                 Ajouter la connaissance

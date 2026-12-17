@@ -30,6 +30,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $utilisateur["mot_de_passe"]
     )) {
 
+        session_regenerate_id(true);
         $_SESSION["utilisateur_id"] = $utilisateur["id"];
         $_SESSION["pseudo"] = $utilisateur["pseudo"];
         $_SESSION["role"] = $utilisateur["role"];

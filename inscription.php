@@ -2,6 +2,7 @@
 <?php
 
 require_once "connexion.php";
+require_once "mail.php";
 
 $message = "";
 $inscription_reussie = false;
@@ -70,6 +71,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 $message = "Ton compte a été créé avec succès !";
                 $inscription_reussie = true;
+
+                if (!envoyer_mail($email, "Bienvenue à l'Observatoire", "Ton compte a bien été créé. Bonne exploration !")) {
+                    $message .= " (Le mail de confirmation n'a pas pu être envoyé.)";
+                }
 
             } else {
 

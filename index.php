@@ -49,6 +49,15 @@ while ($connaissance = mysqli_fetch_assoc($requete)) {
 </head>
 <body>
 
+   <nav class="menu-compte">
+      <?php if ($_SESSION["role"] === "admin"): ?>
+         <a href="admin.php">Administration</a>
+      <?php endif; ?>
+      <a href="favoris.php">Favoris</a>
+      <a href="deconnexion.php">Déconnexion</a>
+      <a href="supprimer_compte.php">Supprimer mon compte</a>
+   </nav>
+
    <div id="vue-celeste">
 
     <div id="monde-celeste">
